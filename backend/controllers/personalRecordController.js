@@ -62,10 +62,12 @@ exports.uploadDocument = async (req, res) => {
     const record = await PersonalRecord.findOne({ _id: req.params.id, user: req.user.id });
     if (!record) return res.status(404).json({ message: 'Record not found.' });
     if (!req.file) return res.status(400).json({ message: 'No file uploaded.' });
+    const apiBaseUrl = `${req.protocol}://${req.get('host')}`;
     record.documents.push({
       filename: req.file.filename,
-      url: `/uploads/${req.file.filename}`,
-      mimetype: req.file.mimetype
+      url: `${apiBaseUrl}/uploads/${req.file.filename}`,
+      mimetype: req.file.mimetype,
+      uploadedAt: new Date()
     });
     await record.save();
     res.json(record);
