@@ -92,6 +92,16 @@ const RecordDetailPage = () => {
     return '📎';
   };
 
+  const getFileUrl = (url) => {
+    if (!url) return '';
+    if (url.startsWith('http://') || url.startsWith('https://')) {
+      return url;
+    }
+    const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+    const baseUrl = apiUrl.replace('/api', '');
+    return `${baseUrl}${url.startsWith('/') ? url : '/' + url}`;
+  };
+
   if (loading) return <div className="loading-page">Loading...</div>;
 
   return (
@@ -178,10 +188,11 @@ const RecordDetailPage = () => {
                       <div className="document-icon">{getFileIcon(doc.filename)}</div>
                       <div className="document-details">
                         <a
-                          href={doc.url}
+                          href={getFileUrl(doc.url)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="document-link"
+                          download
                         >
                           {doc.filename}
                         </a>
