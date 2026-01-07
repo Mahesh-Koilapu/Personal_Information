@@ -1,7 +1,7 @@
 {
-  "name": "personal-vault-backend",
+  "name": "personal-information-backend",
   "version": "1.0.0",
-  "description": "Personal Digital Vault Backend - MERN Stack",
+  "description": "Personal Information Backend - MERN Stack",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

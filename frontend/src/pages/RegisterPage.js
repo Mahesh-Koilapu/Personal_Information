@@ -54,7 +54,7 @@ const RegisterPage = () => {
   return (
     <div className="auth-container">
       <div className="auth-card">
-        <h1>Personal Digital Vault</h1>
+        <h1>Personal Information</h1>
         <h2>Create Account</h2>
         {errors.submit && <div className="error-message">{errors.submit}</div>}
         <form onSubmit={handleSubmit}>

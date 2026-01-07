@@ -87,7 +87,7 @@ const RecordsPage = () => {
     <div className="records-container">
       <nav className="navbar">
         <Link to="/" className="navbar-brand">
-          Personal Digital Vault
+          Personal Information
         </Link>
         <div className="navbar-menu">
           <Link to="/" className="btn-secondary">

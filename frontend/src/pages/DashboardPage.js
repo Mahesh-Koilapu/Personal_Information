@@ -45,7 +45,7 @@ const DashboardPage = () => {
     <div className="dashboard-container">
       <nav className="navbar">
         <div className="navbar-brand">
-          <h1>Personal Digital Vault</h1>
+          <h1>Personal Information</h1>
         </div>
         <div className="navbar-menu">
           <span className="user-info">Welcome, {user?.email || 'User'}</span>
@@ -57,7 +57,7 @@ const DashboardPage = () => {
 
       <div className="dashboard-content">
         <div className="dashboard-header">
-          <h2>Welcome to Your Personal Vault</h2>
+          <h2>Welcome to Your Personal Information</h2>
           <p>Secure storage for all your personal, financial, and educational information</p>
         </div>
 
